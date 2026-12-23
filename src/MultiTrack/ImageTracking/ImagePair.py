@@ -660,6 +660,11 @@ class ImagePair:
         self.image2_matrix_original, _ = crop_images_to_polygon(self.image2_matrix_original, transform2_before_cropping,
                                                                           self.crs,cropping_polygon, polygon_crs)
 
+        self.image1_valid_mask, _ = crop_images_to_polygon(self.image1_valid_mask, transform1_before_cropping,
+                                                           self.crs,cropping_polygon, polygon_crs)
+        self.image2_valid_mask, _ = crop_images_to_polygon(self.image2_valid_mask, transform2_before_cropping,
+                                                           self.crs,cropping_polygon, polygon_crs)
+
     def align_images(self, reference_area: gpd.GeoDataFrame | None, polygon_inside: gpd.GeoDataFrame | None = None,
                      *, compute_truecolor_aligned: bool = False) -> None:
         """
