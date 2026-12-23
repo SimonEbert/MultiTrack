@@ -226,7 +226,7 @@ def align_images_lsm_scarce(image1_matrix, image2_matrix, image_transform, refer
     total_points = len(reference_area_point_grid)
     valid_points = len(tracked_control_pixels_valid)
 
-    minimum_valid_points = max(6, math.ceil(total_points * 0.2))
+    minimum_valid_points = 6#max(6, math.ceil(total_points * 0.2))
     if valid_points < minimum_valid_points:
         console.warning("Was only able to track " + str(valid_points) + " valid points for alignment such that the "
                                                                        "calculation of the alignment transformation is "
